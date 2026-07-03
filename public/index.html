@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Blog Platform</h1>
+      <p>Create posts, join discussions, and learn full-stack development.</p>
+    </header>
+
+    <section id="auth-section" class="card">
+      <div id="auth-forms">
+        <div class="panel">
+          <h2>Register</h2>
+          <form id="register-form">
+            <label>Username</label>
+            <input type="text" name="username" required />
+            <label>Password</label>
+            <input type="password" name="password" required minlength="6" />
+            <button type="submit">Register</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Login</h2>
+          <form id="login-form">
+            <label>Username</label>
+            <input type="text" name="username" required />
+            <label>Password</label>
+            <input type="password" name="password" required />
+            <button type="submit">Login</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="user-panel" class="hidden">
+        <div class="welcome">Logged in as <strong id="current-user"></strong></div>
+        <button id="logout-button">Logout</button>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <section id="post-creator" class="card hidden">
+      <h2>Create a Post</h2>
+      <form id="create-post-form">
+        <label>Title</label>
+        <input type="text" name="title" required />
+        <label>Content</label>
+        <textarea name="content" rows="5" required></textarea>
+        <button type="submit">Publish Post</button>
+      </form>
+    </section>
+
+    <section id="posts" class="card">
+      <h2>Posts</h2>
+      <div id="posts-list"></div>
+    </section>
+  </div>
+
+  <template id="post-template">
+    <article class="post-card">
+      <div class="post-meta">
+        <h3 class="post-title"></h3>
+        <div class="meta-text">By <span class="post-author"></span> · <span class="post-date"></span> · <span class="comment-count"></span></div>
+      </div>
+      <p class="post-content"></p>
+      <div class="post-actions"></div>
+      <div class="comments-section hidden">
+        <div class="comments-list"></div>
+        <form class="comment-form">
+          <label>Add a comment</label>
+          <textarea name="comment" rows="3" required></textarea>
+          <button type="submit">Comment</button>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
